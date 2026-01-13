@@ -1,0 +1,35 @@
+services:
+  nuoadmin:
+    image: nuodb/nuodb:latest
+    container_name: nuoadmin
+    environment:
+      - NUODB_DOMAIN_ENTRYPOINT=nuoadmin
+    ports:
+      - "8888:8888"
+      - "48004:48004"
+    networks:
+      - nuodb-net
+
+  nuosm:
+    image: nuodb/nuodb:latest
+    container_name: nuosm
+    depends_on:
+      - nuoadmin
+    environment:
+      - NUODB_DOMAIN_ENTRYPOINT=nuoadmin
+    networks:
+      - nuodb-net
+
+  nuote:
+    image: nuodb/nuodb:latest
+    container_name: nuote
+    depends_on:
+      - nuoadmin
+    environment:
+      - NUODB_DOMAIN_ENTRYPOINT=nuoadmin
+    networks:
+      - nuodb-net
+
+networks:
+  nuodb-net:
+    driver: bridge
